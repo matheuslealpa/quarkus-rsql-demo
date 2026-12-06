@@ -12,7 +12,7 @@ import org.junit.jupiter.api.Test;
 import io.quarkus.test.junit.QuarkusTest;
 import io.restassured.response.ValidatableResponse;
 
-/** Operators, paths, collections, sorting and error handling against the fixed data of import.sql. */
+/** Operators, paths, collections, sorting and error handling against the fixed data of data.sql. */
 @QuarkusTest
 class RsqlDemoTest {
 

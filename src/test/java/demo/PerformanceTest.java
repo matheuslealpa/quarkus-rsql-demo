@@ -39,7 +39,7 @@ class PerformanceTest {
     public static class BulkData implements QuarkusTestProfile {
         @Override
         public Map<String, String> getConfigOverrides() {
-            return Map.of("quarkus.hibernate-orm.sql-load-script", "import.sql,bulk.sql");
+            return Map.of("quarkus.hibernate-orm.data-management.init-script", "data.sql,bulk.sql");
         }
     }
 
@@ -54,7 +54,7 @@ class PerformanceTest {
     @Order(1)
     @Transactional
     void bulkDataIsLoaded() {
-        assertThat(((Number) em.createNativeQuery("select count(*) from Fruit").getSingleResult()).longValue())
+        assertThat(em.createNativeQuery("select count(*) from Fruit", Long.class).getSingleResult())
                 .isEqualTo(200_006);
     }
 
@@ -93,10 +93,11 @@ class PerformanceTest {
     @Order(3)
     @Transactional
     void collectionFiltersNeitherDuplicateNorLoseRows() {
-        long expected = ((Number) em.createNativeQuery(
+        long expected = em.createNativeQuery(
                 "select count(*) from Fruit f where exists (select 1 from Fruit_tags t where t.Fruit_id = f.id and t.tags = 'promo')"
-                        + " and exists (select 1 from Fruit_tags t where t.Fruit_id = f.id and t.tags = 'bulk')")
-                .getSingleResult()).longValue();
+                        + " and exists (select 1 from Fruit_tags t where t.Fruit_id = f.id and t.tags = 'bulk')",
+                Long.class)
+                .getSingleResult();
         long counted = Long.parseLong(given().queryParam("filter", "tags==promo;tags==bulk").get("/fruits/count").asString());
         assertThat(counted).isEqualTo(expected).isPositive();
 

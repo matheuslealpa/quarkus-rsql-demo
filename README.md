@@ -6,7 +6,7 @@ Demo project for [quarkus-rsql](https://github.com/matheuslealpa/quarkus-rsql), 
 
 ```shell
 docker compose up -d   # PostgreSQL 17 on localhost:5432 (demo/demo)
-mvn quarkus:dev        # http://localhost:8080, with import.sql + bulk.sql (200,000 fruits)
+mvn quarkus:dev        # http://localhost:8080, with data.sql + bulk.sql (200,000 fruits)
 mvn test               # starts its own PostgreSQL 17 with Dev Services, only needs Docker
 ```
 
@@ -22,7 +22,7 @@ The `*IT` classes run the same tests as `RsqlDemoTest`, `TypesAndSortingTest`, `
 The build takes about 3 minutes and needs about 4 GB of memory.
 
 To test the local version of the extension, run `mvn install` in `quarkus-rsql`, then add
-`-Dquarkus-rsql.version=1.2.0-SNAPSHOT` to the commands above.
+`-Dquarkus-rsql.version=2.1.0-SNAPSHOT` to the commands above.
 
 ## Model
 

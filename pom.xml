@@ -9,11 +9,11 @@
     <version>1.0.0-SNAPSHOT</version>
 
     <properties>
-        <maven.compiler.release>17</maven.compiler.release>
+        <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <quarkus.version>3.40.1.2</quarkus.version>
-        <!-- Use 1.2.0-SNAPSHOT, after mvn install in quarkus-rsql, to test the local version -->
-        <quarkus-rsql.version>1.2.0</quarkus-rsql.version>
+        <quarkus.version>4.0.1</quarkus.version>
+        <!-- Use 2.1.0-SNAPSHOT, after mvn install in quarkus-rsql, to test the local version -->
+        <quarkus-rsql.version>2.0.0</quarkus-rsql.version>
         <surefire-plugin.version>3.5.4</surefire-plugin.version>
         <skipITs>true</skipITs>
         <native.surefire.skip>false</native.surefire.skip>
